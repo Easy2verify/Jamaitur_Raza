@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Jamiatur Raza</title>
+    <style>
+        /* Reset some default styles */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e9ecef;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .form-container {
+            background: white;
+            padding: 30px 40px;
+            max-width: 480px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+            transition: box-shadow 0.3s ease;
+        }
+        .form-container:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+        }
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: 600;
+            color: #34495e;
+            font-size: 14px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin-top: 6px;
+            border: 1.8px solid #ced4da;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 400;
+            color: #495057;
+            transition: border-color 0.3s ease;
+            resize: vertical;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2980b9;
+            box-shadow: 0 0 5px rgba(41, 128, 185, 0.4);
+        }
+        button {
+            margin-top: 30px;
+            width: 100%;
+            padding: 14px 0;
+            background-color: #2980b9;
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #1f6391;
+        }
+        .message {
+            text-align: center;
+            color: #27ae60;
+            margin-top: 24px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Jamiatur Raza</h2>
+        <form th:action="@{/submit}" method="post" th:object="${registration}">
+
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" th:field="*{firstName}" placeholder="Enter First Name" required>
+
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" th:field="*{lastName}" placeholder="Enter Last Name" required>
+
+            <label for="age">Age</label>
+            <input type="number" id="age" th:field="*{age}" placeholder="Enter Age" required min="0">
+
+            <label for="phoneNumber">Phone Number</label>
+            <input type="text" id="phoneNumber" th:field="*{phoneNumber}" placeholder="Enter Mobile Number" required pattern="[0-9+ ]+">
+
+            <label for="address">Address</label>
+            <textarea id="address" th:field="*{address}" rows="3" placeholder="Enter Address" required></textarea>
+
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" th:field="*{amount}" placeholder="Enter Amount" required min="0" step="0.01">
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <div class="message" th:if="${message}" th:text="${message}"></div>
+    </div>
+</body>
+</html>
